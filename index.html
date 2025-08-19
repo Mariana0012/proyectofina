@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo de Alcancías</title>
+
+  <!-- Fuentes e Iconos -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="barra-superior">
+    <img src="img/logo.png" alt="Logo">
+  </div>
+
+  <header>
+    <h1>Catálogo de Alcancías</h1>
+    <p>Venta de alcancías ideales para centro de mesa</p>
+  </header>
+
+  <!-- CARRUSEL -->
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="img/precio2.png" alt="costos" /></div>
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- CATÁLOGO -->
+  <section class="catalogo" id="catalogo">
+    <div class="item" data-cat="unicornio">
+      <img src="img/unicornio.jpg" alt="Unicornio" />
+      <div class="info">
+        <h3>Alcancía Unicornio</h3>
+        <p>Ideal para decoración.</p>
+      </div>
+    </div>
+    <div class="item" data-cat="nube">
+      <img src="img/yoda.jpg" alt="Nube" />
+      <div class="info">
+        <h3>Alcancía Baby Yoda</h3>
+        <p>Ideal para decoración.</p>
+      </div>
+    </div>
+    <div class="item" data-cat="elefante">
+      <img src="img/angel.jpg" alt="Elefante" />
+      <div class="info">
+        <h3>Alcancía Angelito</h3>
+        <p>Ideal para decoración.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- <button id="verMas">Ver más</button> -->
+
+  <!-- SECCIÓN INFORMACIÓN -->
+  <section class="informacion">
+    <h2>Información de Entregas</h2>
+    <p><i class="fas fa-map-marker-alt"></i><strong>Ubicación:</strong> Nos encontramos en el Parque Guadiana.</p>
+    <p><i class="fas fa-truck"></i><strong>Entrega a domicilio:</strong> Sí, contamos con entregas a domicilio dentro de la zona con costo extra.</p>
+    <p><i class="fas fa-store"></i><strong>Puntos de entrega:</strong> También podemos acordar puntos de entrega en lugares céntricos.</p>
+  </section>
+
+  <!-- BOTONES REDES -->
+  <div class="redes">
+    <a href="https://wa.me/521XXXXXXXXXX" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://www.facebook.com/share/16C2MTC2Kk/" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
+  </div>
+
+  <footer>
+    © 2025 LET´S PAINT - Alcancías hechas a mano
+  </footer>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const swiper = new Swiper(".mySwiper", {
+      loop: true,
+      autoplay: { delay: 4000, disableOnInteraction: false },
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }
+    });
+
+    // FILTROS
+    const botones = document.querySelectorAll(".filtros button");
+    const items = document.querySelectorAll(".item");
+
+    botones.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const categoria = btn.dataset.categoria;
+        items.forEach(item => {
+          if (categoria === "todos" || item.dataset.cat === categoria) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // VER MÁS
+    const verMasBtn = document.getElementById("verMas");
+    verMasBtn.addEventListener("click", () => {
+      const nuevos = `
+        <div class="item" data-cat="unicornio">
+          <img src="img/catalogo/unicornio-rosa.jpg" alt="Unicornio Rosa" />
+          <div class="info"><h3>Unicornio Rosa</h3><p>Pastel y adorable.</p></div>
+        </div>
+        <div class="item" data-cat="nube">
+          <img src="img/catalogo/nube-celeste.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Nube Celeste</h3><p>Suave y tierna.</p></div>
+        </div>
+      `;
+      document.getElementById("catalogo").insertAdjacentHTML("beforeend", nuevos);
+    });
+  </script>
+</body>
+</html>
