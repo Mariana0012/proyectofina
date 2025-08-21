@@ -42,15 +42,17 @@
         <p>Ideal para decoración.</p>
       </div>
     </div>
+
     <div class="item" data-cat="nube">
-      <img src="img/yoda.jpg" alt="Nube" />
+      <img src="img/yoda.jpg" alt="Baby Yoda" />
       <div class="info">
         <h3>Alcancía Baby Yoda</h3>
         <p>Ideal para decoración.</p>
       </div>
     </div>
-    <div class="item" data-cat="elefante">
-      <img src="img/angel.jpg" alt="Elefante" />
+
+    <div class="item" data-cat="angel">
+      <img src="img/angel.jpg" alt="Angelito" />
       <div class="info">
         <h3>Alcancía Angelito</h3>
         <p>Ideal para decoración.</p>
@@ -58,19 +60,19 @@
     </div>
   </section>
 
-  <!-- <button id="verMas">Ver más</button> -->
+  <button id="verMas">Ver más</button>
 
   <!-- SECCIÓN INFORMACIÓN -->
   <section class="informacion">
     <h2>Información de Entregas</h2>
-    <p><i class="fas fa-map-marker-alt"></i><strong>Ubicación:</strong> Nos encontramos en el Parque Guadiana.</p>
-    <p><i class="fas fa-truck"></i><strong>Entrega a domicilio:</strong> Sí, contamos con entregas a domicilio dentro de la zona con costo extra.</p>
-    <p><i class="fas fa-store"></i><strong>Puntos de entrega:</strong> También podemos acordar puntos de entrega en lugares céntricos.</p>
+    <p><i class="fas fa-map-marker-alt"></i><strong> Ubicación:</strong> Nos encontramos en el Parque Guadiana.</p>
+    <p><i class="fas fa-truck"></i><strong> Entrega a domicilio:</strong> Sí, contamos con entregas a domicilio dentro de la zona con costo extra.</p>
+    <p><i class="fas fa-store"></i><strong> Puntos de entrega:</strong> También podemos acordar puntos de entrega en lugares céntricos.</p>
   </section>
 
   <!-- BOTONES REDES -->
   <div class="redes">
-    <a href="https://wa.me/521XXXXXXXXXX" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/6183590370" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
     <a href="https://www.facebook.com/share/16C2MTC2Kk/" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
   </div>
 
@@ -88,37 +90,74 @@
       navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }
     });
 
-    // FILTROS
-    const botones = document.querySelectorAll(".filtros button");
-    const items = document.querySelectorAll(".item");
-
-    botones.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const categoria = btn.dataset.categoria;
-        items.forEach(item => {
-          if (categoria === "todos" || item.dataset.cat === categoria) {
-            item.style.display = "block";
-          } else {
-            item.style.display = "none";
-          }
-        });
-      });
-    });
-
-    // VER MÁS
+    // VER MÁS (puedes añadir más productos aquí sin que se encimen)
     const verMasBtn = document.getElementById("verMas");
     verMasBtn.addEventListener("click", () => {
       const nuevos = `
         <div class="item" data-cat="unicornio">
-          <img src="img/catalogo/unicornio-rosa.jpg" alt="Unicornio Rosa" />
-          <div class="info"><h3>Unicornio Rosa</h3><p>Pastel y adorable.</p></div>
+          <img src="img/astronauta.jpg" alt="Unicornio Rosa" />
+          <div class="info"><h3>Alcancía Astronauta</h3><p>Ideal para decoración.</p></div>
         </div>
         <div class="item" data-cat="nube">
-          <img src="img/catalogo/nube-celeste.jpg" alt="Nube Celeste" />
-          <div class="info"><h3>Nube Celeste</h3><p>Suave y tierna.</p></div>
+          <img src="img/spaider.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Spaiderman</h3><p>Ideal para decoración.</p></div>
         </div>
+        <div class="item" data-cat="nube">
+          <img src="img/sponja.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Bob Sponja</h3><p>Ideal para decoración.</p></div>
+        </div>
+         <div class="item" data-cat="nube">
+          <img src="img/intensamente.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Intensamente</h3><p>Ideal para decoración.</p></div>
+        </div>
+         <div class="item" data-cat="nube">
+          <img src="img/labubu.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Labubu</h3><p>Ideal para decoración.</p></div>
+        </div>
+         <div class="item" data-cat="nube">
+          <img src="img/kitty.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Hello Kitty</h3><p>Ideal para decoración.</p></div>
+        </div>
+         <div class="item" data-cat="nube">
+          <img src="img/capi.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Capibara</h3><p>Ideal para decoración.</p></div>
+        </div>
+         <div class="item" data-cat="nube">
+          <img src="img/boss.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Buzz Lightyear</h3><p>Ideal para decoración.</p></div>
+        </div>
+         <div class="item" data-cat="nube">
+          <img src="img/harry.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Harry Potter</h3><p>Ideal para decoración.</p></div>
+        </div>
+         <div class="item" data-cat="nube">
+          <img src="img/beli.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Beli y Beto</h3><p>Ideal para decoración.</p></div>
+        </div>
+       <div class="item" data-cat="nube">
+          <img src="img/goku.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Goku</h3><p>Ideal para decoración.</p></div>
+        </div>
+         <div class="item" data-cat="nube">
+          <img src="img/bota.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Bota vaquera</h3><p>Ideal para decoración.</p></div>
+        </div>
+         <div class="item" data-cat="nube">
+          <img src="img/bella.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía La Bella y la bestia</h3><p>Ideal para decoración.</p></div>
+        </div>
+        <div class="item" data-cat="nube">
+          <img src="img/micky.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Micky Mouse</h3><p>Ideal para decoración.</p></div>
+        </div>
+        <div class="item" data-cat="nube">
+          <img src="img/min.jpg" alt="Nube Celeste" />
+          <div class="info"><h3>Alcancía Minnie Mouse</h3><p>Ideal para decoración.</p></div>
+        </div>
+        
       `;
       document.getElementById("catalogo").insertAdjacentHTML("beforeend", nuevos);
+      verMasBtn.style.display = "none"; // Ocultar el botón después de usarse
     });
   </script>
 </body>
